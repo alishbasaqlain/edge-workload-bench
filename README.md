@@ -16,3 +16,17 @@ python -m unittest discover -s tests -v
 The benchmark never loads real customer documents or sends them to external services. Reports are local and excluded from Git.
 
 See [protocol](docs/protocol.md) and [requirements](docs/requirements.md).
+
+## Real backends (explicit opt-in)
+
+- OCR: install Tesseract (with English data) separately, and Pillow 10.1+.
+- Models: install Ollama separately, disable cloud functionality on the server, explicitly install a local model yourself, then pass its exact installed tag. The harness does not download models or expose a remote URL option.
+- Resource sampling: optional psutil reports sampled parent RSS, system available RAM and available battery context.
+
+```sh
+python -m pip install "Pillow>=10.1" psutil
+python -m edgebench run --profile smoke --ocr --output results/ocr.json
+python -m edgebench run --profile smoke --model YOUR_INSTALLED_TAG --output results/local-model.json
+```
+
+The optional model workload uses concurrent real local requests and independently checks structured extraction accuracy. An absent backend is skipped when not requested and marked failed if explicitly requested. Model timing is not a CPU or GPU energy measurement. The synthetic developer mix compiles and checks Python code alongside document processing; it isn't a Docker benchmark.

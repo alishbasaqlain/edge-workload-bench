@@ -13,6 +13,9 @@ class CoreTests(unittest.TestCase):
         r = Record("SIM-000000","Vendor-01",3,145)
         with self.assertRaises(ValueError):
             parse(r.render().replace("435","434"))
+    def test_duplicate_field_rejected(self):
+        row=Record("SIM-000000","Vendor-01",3,145)
+        with self.assertRaises(ValueError): parse(row.render()+"Quantity: 3\n")
     def test_fingerprint(self):
         self.assertEqual(fingerprint(corpus(32,42)), fingerprint(corpus(32,42)))
         self.assertNotEqual(fingerprint(corpus(32,42)), fingerprint(corpus(32,43)))
@@ -32,8 +35,8 @@ class CoreTests(unittest.TestCase):
         self.assertIsNone(r["median_units_per_s"])
     def test_report(self):
         d = run("smoke",42,2)
-        self.assertEqual(len(d["workloads"]),2)
-        self.assertTrue(all(w["status"]=="measured" for w in d["workloads"]))
+        self.assertEqual(len(d["workloads"]),5)
+        self.assertTrue(all(w["status"]=="measured" for w in d["workloads"][:3]))
         self.assertIsNone(d["system"]["energy_j"])
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)/"run.json"; write_json(p,d)
