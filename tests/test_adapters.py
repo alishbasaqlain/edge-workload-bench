@@ -1,4 +1,6 @@
 import unittest
+import json
+import re
 from unittest.mock import patch
 from edgebench import adapters
 from edgebench.core import Record
@@ -26,6 +28,24 @@ class AdapterTests(unittest.TestCase):
     def test_remote_model_blocked(self):
         with patch("edgebench.adapters.local_json", return_value={"models":[{"name":"foo:latest","digest":"abc","remote_host":"example.invalid"}]}):
             with self.assertRaises(ValueError): adapters.model_configuration("foo:latest")
+    def test_full_model_pipeline_with_mock_transport(self):
+        def fake(path,payload=None,timeout=10):
+            if path=="/api/tags":
+                return {"models":[{"name":"local:latest","digest":"test-digest","details":{"quantization_level":"Q4"}}]}
+            if path=="/api/version":
+                return {"version":"mock-v1"}
+            self.assertEqual(path,"/api/generate")
+            self.assertEqual(payload["model"],"local:latest")
+            self.assertFalse(payload["stream"])
+            fields=dict(re.findall(r"^(Reference|Quantity|Total cents): (.+)$",payload["prompt"],re.M))
+            return {"done":True,"eval_count":20,"eval_duration":1_000_000_000,
+                    "response":json.dumps({"reference":fields["Reference"],"quantity":int(fields["Quantity"]),"total_cents":int(fields["Total cents"])})}
+        with patch("edgebench.adapters.local_json",side_effect=fake):
+            report=run("smoke",42,1,model="local:latest")
+        workload=report["workloads"][-1]
+        self.assertEqual(workload["status"],"measured")
+        self.assertEqual(workload["samples"][0]["details"]["correct"],3)
+        self.assertEqual(workload["backend"]["digest"],"test-digest")
     def test_unknown_backend_failure(self):
         with patch("edgebench.adapters.model_configuration",side_effect=OSError):
             report=run("smoke",42,1,model="local:latest")

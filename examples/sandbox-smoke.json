@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "0.1.0",
+  "workload_version": "synthetic-v1",
+  "source_revision": null,
+  "created_at": "2026-12-19T16:35:20.404033+00:00",
+  "config": {
+    "profile": "smoke",
+    "seed": 42,
+    "repeats": 2,
+    "records": 24,
+    "workers": 2,
+    "corpus_sha256": "d4c40dc77dd6eaafb7f616b005d2d7fb85c137aa5b3c9f8e54ec3b34e2284a88"
+  },
+  "system": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "logical_cpus": 9,
+    "cpu_identifier": null,
+    "energy_j": null,
+    "energy_reason": "not instrumented",
+    "ram_total_bytes": 10451398656,
+    "battery_percent": null,
+    "plugged_in": null,
+    "resource_backend": "psutil"
+  },
+  "workloads": [
+    {
+      "name": "documents",
+      "scope": "synthetic text parsing and file I/O",
+      "status": "measured",
+      "units": 24,
+      "samples": [
+        {
+          "wall_s": 0.004432644000189612,
+          "coordinator_cpu_s": 0.004381942,
+          "units_per_s": 5414.375708713213,
+          "valid": true,
+          "details": {
+            "correct": 24,
+            "expected": 24,
+            "valid": true
+          },
+          "sampled_parent_peak_rss_bytes": 22179840,
+          "sampled_system_min_available_ram_bytes": 7405797376,
+          "sample_interval_s": 0.05
+        },
+        {
+          "wall_s": 0.0021305230002326425,
+          "coordinator_cpu_s": 0.001620981999999993,
+          "units_per_s": 11264.839664898862,
+          "valid": true,
+          "details": {
+            "correct": 24,
+            "expected": 24,
+            "valid": true
+          },
+          "sampled_parent_peak_rss_bytes": 22196224,
+          "sampled_system_min_available_ram_bytes": 7405797376,
+          "sample_interval_s": 0.05
+        }
+      ],
+      "median_wall_s": 0.003281583500211127,
+      "median_units_per_s": 8339.607686806037
+    },
+    {
+      "name": "workflow",
+      "scope": "deterministic concurrent workers and SQLite; not LLM agents",
+      "status": "measured",
+      "units": 24,
+      "samples": [
+        {
+          "wall_s": 0.003541244999723858,
+          "coordinator_cpu_s": 0.0034382520000000028,
+          "units_per_s": 6777.277483447627,
+          "valid": true,
+          "details": {
+            "correct": 24,
+            "expected": 24,
+            "valid": true
+          },
+          "sampled_parent_peak_rss_bytes": 23154688,
+          "sampled_system_min_available_ram_bytes": 7405797376,
+          "sample_interval_s": 0.05
+        },
+        {
+          "wall_s": 0.0020317110001997207,
+          "coordinator_cpu_s": 0.0019131310000000123,
+          "units_per_s": 11812.703675690469,
+          "valid": true,
+          "details": {
+            "correct": 24,
+            "expected": 24,
+            "valid": true
+          },
+          "sampled_parent_peak_rss_bytes": 23162880,
+          "sampled_system_min_available_ram_bytes": 7405797376,
+          "sample_interval_s": 0.05
+        }
+      ],
+      "median_wall_s": 0.0027864779999617895,
+      "median_units_per_s": 9294.990579569048
+    },
+    {
+      "name": "developer_mix",
+      "scope": "synthetic Python compile/check plus concurrent workflow; not Docker",
+      "status": "measured",
+      "units": 24,
+      "samples": [
+        {
+          "wall_s": 0.0030009229999450326,
+          "coordinator_cpu_s": 0.0028405340000000057,
+          "units_per_s": 7997.539423850463,
+          "valid": true,
+          "details": {
+            "valid": true,
+            "correct": 24,
+            "expected": 24,
+            "document_validation": {
+              "correct": 24,
+              "expected": 24,
+              "valid": true
+            }
+          },
+          "sampled_parent_peak_rss_bytes": 23441408,
+          "sampled_system_min_available_ram_bytes": 7405797376,
+          "sample_interval_s": 0.05
+        },
+        {
+          "wall_s": 0.0032918780002546555,
+          "coordinator_cpu_s": 0.003071931,
+          "units_per_s": 7290.671160396403,
+          "valid": true,
+          "details": {
+            "valid": true,
+            "correct": 24,
+            "expected": 24,
+            "document_validation": {
+              "correct": 24,
+              "expected": 24,
+              "valid": true
+            }
+          },
+          "sampled_parent_peak_rss_bytes": 23461888,
+          "sampled_system_min_available_ram_bytes": 7405797376,
+          "sample_interval_s": 0.05
+        }
+      ],
+      "median_wall_s": 0.003146400500099844,
+      "median_units_per_s": 7644.105292123433
+    },
+    {
+      "name": "ocr",
+      "scope": "actual local backend; correctness reported separately",
+      "status": "measured",
+      "units": 2,
+      "samples": [
+        {
+          "wall_s": 0.5861162559999684,
+          "coordinator_cpu_s": 0.055274038,
+          "units_per_s": 3.412292321747356,
+          "valid": true,
+          "details": {
+            "valid": true,
+            "correct": 1,
+            "expected": 2,
+            "mean_normalized_character_similarity": 0.9951456310679612
+          },
+          "sampled_parent_peak_rss_bytes": 28368896,
+          "sampled_system_min_available_ram_bytes": 7385550848,
+          "sample_interval_s": 0.05
+        },
+        {
+          "wall_s": 0.4364066480002293,
+          "coordinator_cpu_s": 0.03268667999999997,
+          "units_per_s": 4.582881606329125,
+          "valid": true,
+          "details": {
+            "valid": true,
+            "correct": 1,
+            "expected": 2,
+            "mean_normalized_character_similarity": 0.9951456310679612
+          },
+          "sampled_parent_peak_rss_bytes": 29138944,
+          "sampled_system_min_available_ram_bytes": 7389945856,
+          "sample_interval_s": 0.05
+        }
+      ],
+      "median_wall_s": 0.5112614520000989,
+      "median_units_per_s": 3.9975869640382404,
+      "backend": {
+        "engine": "tesseract 5.5.0",
+        "pillow": "13.0.0",
+        "language": "eng",
+        "psm": 6,
+        "image_protocol": "pillow-default-24-v1"
+      }
+    },
+    {
+      "name": "local_model",
+      "status": "skipped",
+      "reason": "not requested"
+    }
+  ],
+  "environment_label": "Development sandbox (not Dell)",
+  "power_mode": "unknown"
+}

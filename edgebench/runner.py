@@ -5,6 +5,7 @@ import json
 import os
 import platform
 import statistics
+import subprocess
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -15,6 +16,14 @@ from . import VERSION, WORKLOAD_VERSION
 from .core import corpus, fingerprint, document_workload, workflow, developer_mix
 from .resources import SampleResources, context
 from . import adapters
+
+def source_revision() -> str | None:
+    try:
+        value=subprocess.run(["git","-C",str(Path(__file__).resolve().parent.parent),"rev-parse","HEAD"],
+                             capture_output=True,text=True,timeout=3,check=True).stdout.strip()
+        return value if len(value) in (40,64) and all(c in "0123456789abcdef" for c in value) else None
+    except (OSError,subprocess.SubprocessError):
+        return None
 
 PROFILES = {"smoke": (24, 2), "standard": (250, 4), "extended": (1000, 8)}
 
@@ -45,7 +54,7 @@ def run(profile: str, seed: int, repeats: int, *, ocr: bool = False, model: str 
     count, workers = PROFILES[profile]
     rows = corpus(count, seed)
     report = {"schema_version": 1, "benchmark_version": VERSION,
-            "workload_version": WORKLOAD_VERSION,
+            "workload_version": WORKLOAD_VERSION, "source_revision":source_revision(),
             "created_at": datetime.now(timezone.utc).isoformat(),
             "config": {"profile": profile, "seed": seed, "repeats": repeats,
                        "records": count, "workers": workers, "corpus_sha256": fingerprint(rows)},
