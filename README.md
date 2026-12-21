@@ -1,6 +1,8 @@
 # Edge Workload Bench
 
-I built this to compare the work I do on a laptop, from parsing orders to writing a batch to SQLite. I wanted to know how often a faster run got the details right.
+**[Compare the transcripts in your browser](https://alishbasaqlain.github.io/edge-workload-bench/)** · [Run a benchmark](#run-the-laptop-benchmark) · [Inspect the data](examples/ocr-study.json)
+
+I built this to compare the work I do on a laptop, from parsing orders to writing a batch to SQLite. Each run includes a count of correct results alongside the timings.
 
 ## One letter broke the lookup
 
@@ -16,7 +18,7 @@ I rendered the same 24 fictional orders at three text sizes and ran Tesseract on
 
 I'd choose 16 px for matching these particular references. If I picked the most exact transcripts instead, I'd choose 24 px. Six of the 16 px misses were spacing differences with all five fields intact. The seventh added a comma to a total.
 
-[Inspect the transcripts](examples/ocr-study.json) · [Scoring code](edgebench/ocr_study.py) · [Recalculate the results in tests](tests/test_ocr_study.py)
+[Scoring code](edgebench/ocr_study.py) · [Recalculate the results in tests](tests/test_ocr_study.py)
 
 ### Reproduce the OCR experiment
 
