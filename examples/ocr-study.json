@@ -1,0 +1,585 @@
+{
+  "seed": 42,
+  "corpus_sha256": "d4c40dc77dd6eaafb7f616b005d2d7fb85c137aa5b3c9f8e54ec3b34e2284a88",
+  "backend": {
+    "engine": "tesseract 5.5.0",
+    "pillow": "13.0.0",
+    "language": "eng",
+    "psm": 6,
+    "image_protocol": "pillow-default-900x320-spacing8"
+  },
+  "python": "3.12.16",
+  "os": "Linux",
+  "groups": [
+    {
+      "font_px": 16,
+      "summary": {
+        "orders": 24,
+        "mean_similarity": 0.9986249368143145,
+        "exact_orders": 17,
+        "exact_totals": 23,
+        "exact_references": 24
+      },
+      "rows": [
+        {
+          "ref": "SIM-000000",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000000\nSupplier: Vendor-21\nQuantity: 4\n\nUnit cents: 919\n\nTotal cents: 3676\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000001",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000001\nSupplier: Vendor-24\nQuantity:9\n\nUnit cents: 8124\n\nTotal cents: 73116\n",
+          "similarity": 0.9952153110047847,
+          "exact": false,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000002",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000002\nSupplier: Vendor-08\nQuantity:5\n\nUnit cents: 24232\nTotal cents: 121160\n",
+          "similarity": 0.9953051643192489,
+          "exact": false,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000003",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000003\nSupplier: Vendor-04\nQuantity: 22\n\nUnit cents: 24370\nTotal cents: 536140\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000004",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000004\nSupplier: Vendor-29\nQuantity: 18\n\nUnit cents: 2948\n\nTotal cents: 53064\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000005",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000005\nSupplier: Vendor-19\nQuantity: 14\n\nUnit cents: 1141\n\nTotal cents: 15974\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000006",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000006\nSupplier: Vendor-01\nQuantity: 3\n\nUnit cents: 7264\n\nTotal cents: 21792\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000007",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000007\nSupplier: Vendor-08\nQuantity: 17\n\nUnit cents: 19826\nTotal cents: 337042\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000008",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000008\nSupplier: Vendor-01\nQuantity: 18\n\nUnit cents: 6615\n\nTotal cents: 119070\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000009",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000009\nSupplier: Vendor-23\nQuantity: 21\n\nUnit cents: 23081\nTotal cents: 484701\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000010",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000010\nsupplier: Vendor-18\nQuantity: 14\n\nUnit cents: 7323\n\nTotal cents: 102522\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000011",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000011\nsupplier: Vendor-15\nQuantity: 19\n\nUnit cents: 9215\n\nTotal cents: 175085\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000012",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000012\nSupplier: Vendor-26\nQuantity: 28\n\nUnit cents: 312\n\nTotal cents: 8736\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000013",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000013\nSupplier: Vendor-25\nQuantity: 26\n\nUnit cents:5331\n\nTotal cents: 138606\n",
+          "similarity": 0.9953051643192489,
+          "exact": false,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000014",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000014\nSupplier: Vendor-23\nQuantity: 14\n\nUnit cents: 11249\nTotal cents: 157486\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000015",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000015\nSupplier: Vendor-09\nQuantity:5\n\nUnit cents: 7155\n\nTotal cents: 35775\n",
+          "similarity": 0.9952153110047847,
+          "exact": false,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000016",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000016\nSupplier: Vendor-25\nQuantity: 11\n\nUnit cents: 3449\n\nTotal cents: 37939\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000017",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000017\nsupplier: Vendor-03\nQuantity: 13\n\nUnit cents: 3269\n\nTotal cents: 42497\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000018",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000018\nsupplier: Vendor-12\nQuantity: 28\n\nUnit cents: 11370\nTotal cents: 318360\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000019",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000019\nSupplier: Vendor-20\nQuantity:9\n\nUnit cents: 26547\nTotal cents: 238923\n",
+          "similarity": 0.9953051643192489,
+          "exact": false,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000020",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000020\nSupplier: Vendor-02\nQuantity: 24\n\nUnit cents: 15154\nTotal cents: 363696,\n",
+          "similarity": 0.9953917050691244,
+          "exact": false,
+          "missed_fields": [
+            "Total cents"
+          ]
+        },
+        {
+          "ref": "SIM-000021",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000021\nsupplier: Vendor-18\nQuantity: 4\n\nUnit cents: 12503\nTotal cents:50012\n",
+          "similarity": 0.995260663507109,
+          "exact": false,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000022",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000022\nsupplier: Vendor-03\nQuantity: 18\n\nUnit cents: 9706\n\nTotal cents: 174708\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000023",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000023\nSupplier: Vendor-27\nQuantity: 21\n\nUnit cents: 20367\nTotal cents: 427707\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        }
+      ]
+    },
+    {
+      "font_px": 24,
+      "summary": {
+        "orders": 24,
+        "mean_similarity": 0.9980339571595601,
+        "exact_orders": 19,
+        "exact_totals": 24,
+        "exact_references": 19
+      },
+      "rows": [
+        {
+          "ref": "SIM-000000",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00000\nSupplier: Vendor-21\nQuantity: 4\n\nUnit cents: 919\n\nTotal cents: 3676\n",
+          "similarity": 0.9902912621359223,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000001",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000001\nSupplier: Vendor-24\nQuantity: 9\n\nUnit cents: 8124\n\nTotal cents: 73116\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000002",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000002\nSupplier: Vendor-08\nQuantity: 5\n\nUnit cents: 24232\nTotal cents: 121160\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000003",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000003\nSupplier: Vendor-04\nQuantity: 22\n\nUnit cents: 24370\nTotal cents: 536140\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000004",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000004\nSupplier: Vendor-29\nQuantity: 18\n\nUnit cents: 2948\n\nTotal cents: 53064\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000005",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00005\nSupplier: Vendor-19\nQuantity: 14\n\nUnit cents: 1141\n\nTotal cents: 15974\n",
+          "similarity": 0.9905660377358491,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000006",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00006\nSupplier: Vendor-01\nQuantity: 3\n\nUnit cents: 7264\n\nTotal cents: 21792\n",
+          "similarity": 0.9904761904761905,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000007",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00007\nSupplier: Vendor-08\nQuantity: 17\n\nUnit cents: 19826\nTotal cents: 337042\n",
+          "similarity": 0.9907407407407407,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000008",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000008\nSupplier: Vendor-01\nQuantity: 18\n\nUnit cents: 6615\n\nTotal cents: 119070\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000009",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00009\nSupplier: Vendor-23\nQuantity: 21\n\nUnit cents: 23081\n\nTotal cents: 484701\n",
+          "similarity": 0.9907407407407407,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000010",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000010\nSupplier: Vendor-18\nQuantity: 14\n\nUnit cents: 7323\n\nTotal cents: 102522\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000011",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000011\nSupplier: Vendor-15\nQuantity: 19\n\nUnit cents: 9215\n\nTotal cents: 175085\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000012",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000012\nSupplier: Vendor-26\nQuantity: 28\n\nUnit cents: 312\n\nTotal cents: 8736\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000013",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000013\nSupplier: Vendor-25\nQuantity: 26\n\nUnit cents: 5331\n\nTotal cents: 138606\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000014",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000014\nSupplier: Vendor-23\nQuantity: 14\n\nUnit cents: 11249\nTotal cents: 157486\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000015",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000015\nSupplier: Vendor-09\nQuantity: 5\n\nUnit cents: 7155\n\nTotal cents: 35775\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000016",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000016\nSupplier: Vendor-25\nQuantity: 11\n\nUnit cents: 3449\n\nTotal cents: 37939\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000017",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000017\nSupplier: Vendor-03\nQuantity: 13\n\nUnit cents: 3269\n\nTotal cents: 42497\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000018",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000018\nSupplier: Vendor-12\nQuantity: 28\n\nUnit cents: 11370\nTotal cents: 318360\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000019",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000019\nSupplier: Vendor-20\nQuantity: 9\n\nUnit cents: 26547\nTotal cents: 238923\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000020",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000020\nSupplier: Vendor-02\nQuantity: 24\n\nUnit cents: 15154\n\nTotal cents: 363696\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000021",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000021\nSupplier: Vendor-18\nQuantity: 4\n\nUnit cents: 12503\nTotal cents: 50012\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000022",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000022\nSupplier: Vendor-03\nQuantity: 18\n\nUnit cents: 9706\n\nTotal cents: 174708\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000023",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000023\nSupplier: Vendor-27\nQuantity: 21\n\nUnit cents: 20367\nTotal cents: 427707\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        }
+      ]
+    },
+    {
+      "font_px": 32,
+      "summary": {
+        "orders": 24,
+        "mean_similarity": 0.9958761343209186,
+        "exact_orders": 15,
+        "exact_totals": 24,
+        "exact_references": 15
+      },
+      "rows": [
+        {
+          "ref": "SIM-000000",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-OO0000\nSupplier: Vendor-21\nQuantity: 4\n\nUnit cents: 919\n\nTotal cents: 3676\n",
+          "similarity": 0.9805825242718447,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000001",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000001\nSupplier: Vendor-24\nQuantity: 9\n\nUnit cents: 8124\n\nTotal cents: 73116\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000002",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00002\nSupplier: Vendor-08\nQuantity: 5\n\nUnit cents: 24232\n\nTotal cents: 121160\n",
+          "similarity": 0.9906542056074766,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000003",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00003\nSupplier: Vendor-04\nQuantity: 22\n\nUnit cents: 24370\n\nTotal cents: 536140\n",
+          "similarity": 0.9907407407407407,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000004",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00004\nSupplier: Vendor-29\nQuantity: 18\n\nUnit cents: 2948\n\nTotal cents: 53064\n",
+          "similarity": 0.9905660377358491,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000005",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00005\nSupplier: Vendor-19\nQuantity: 14\n\nUnit cents: 1141\n\nTotal cents: 15974\n",
+          "similarity": 0.9905660377358491,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000006",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O0O0006\nSupplier: Vendor-01\nQuantity: 3\n\nUnit cents: 7264\n\nTotal cents: 21792\n",
+          "similarity": 0.985781990521327,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000007",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00007\nSupplier: Vendor-08\nQuantity: 17\n\nUnit cents: 19826\n\nTotal cents: 337042\n",
+          "similarity": 0.9907407407407407,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000008",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00008\nSupplier: Vendor-01\nQuantity: 18\n\nUnit cents: 6615\n\nTotal cents: 119070\n",
+          "similarity": 0.9906542056074766,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000009",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-O00009\nSupplier: Vendor-23\nQuantity: 21\n\nUnit cents: 23081\n\nTotal cents: 484701\n",
+          "similarity": 0.9907407407407407,
+          "exact": false,
+          "missed_fields": [
+            "Reference"
+          ]
+        },
+        {
+          "ref": "SIM-000010",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000010\nSupplier: Vendor-18\nQuantity: 14\n\nUnit cents: 7323\n\nTotal cents: 102522\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000011",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000011\nSupplier: Vendor-15\nQuantity: 19\n\nUnit cents: 9215\n\nTotal cents: 175085\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000012",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000012\nSupplier: Vendor-26\nQuantity: 28\n\nUnit cents: 312\n\nTotal cents: 8736\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000013",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000013\nSupplier: Vendor-25\nQuantity: 26\n\nUnit cents: 5331\n\nTotal cents: 138606\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000014",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000014\nSupplier: Vendor-23\nQuantity: 14\n\nUnit cents: 11249\n\nTotal cents: 157486\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000015",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000015\nSupplier: Vendor-09\nQuantity: 5\n\nUnit cents: 7155\n\nTotal cents: 35775\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000016",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000016\nSupplier: Vendor-25\nQuantity: 11\n\nUnit cents: 3449\n\nTotal cents: 37939\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000017",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000017\nSupplier: Vendor-03\nQuantity: 13\n\nUnit cents: 3269\n\nTotal cents: 42497\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000018",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000018\nSupplier: Vendor-12\nQuantity: 28\n\nUnit cents: 11370\n\nTotal cents: 318360\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000019",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000019\nSupplier: Vendor-20\nQuantity: 9\n\nUnit cents: 26547\n\nTotal cents: 238923\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000020",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000020\nSupplier: Vendor-02\nQuantity: 24\n\nUnit cents: 15154\n\nTotal cents: 363696\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000021",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000021\nSupplier: Vendor-18\nQuantity: 4\n\nUnit cents: 12503\n\nTotal cents: 50012\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000022",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000022\nSupplier: Vendor-03\nQuantity: 18\n\nUnit cents: 9706\n\nTotal cents: 174708\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        },
+        {
+          "ref": "SIM-000023",
+          "transcript": "SYNTHETIC ORDER\nReference: SIM-000023\nSupplier: Vendor-27\nQuantity: 21\n\nUnit cents: 20367\n\nTotal cents: 427707\n",
+          "similarity": 1.0,
+          "exact": true,
+          "missed_fields": []
+        }
+      ]
+    }
+  ]
+}

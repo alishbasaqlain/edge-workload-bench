@@ -106,23 +106,40 @@ def ocr_configuration() -> dict:
 def normalize(text: str) -> str:
     return " ".join(text.split()).casefold()
 
-def ocr_workload(records: list[Record], conf: dict) -> dict:
+
+def read_order(row: Record, conf: dict, path: Path, size: int = 24) -> str:
+    """Render fresh synthetic input and return the English OCR transcript."""
     from PIL import Image, ImageDraw, ImageFont
     exe = shutil.which("tesseract")
     if not exe:
         raise RuntimeError("tesseract unavailable")
+    image = Image.new("RGB", (900, 320), "white")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.load_default(size=size)
+    text = row.render()
+    if size != 24:
+        # New study sizes must fit the original canvas.
+        bounds = draw.multiline_textbbox((24, 20), text, font=font, spacing=8)
+        if bounds[2] > image.width or bounds[3] > image.height:
+            raise ValueError("order exceeds image bounds")
+    draw.multiline_text((24, 20), text, fill="black", font=font, spacing=8)
+    image.save(path)
+    result = subprocess.run(
+        [exe, str(path), "stdout", "-l", conf["language"], "--psm", str(conf["psm"])],
+        capture_output=True, text=True, encoding="utf-8", timeout=30, check=True)
+    return result.stdout
+
+
+def similarity(expected: str, actual: str) -> float:
+    return difflib.SequenceMatcher(
+        None, normalize(expected), normalize(actual), autojunk=False).ratio()
+
+
+def ocr_workload(records: list[Record], conf: dict) -> dict:
     ratios = []
     with tempfile.TemporaryDirectory(prefix="edgebench-ocr-") as tmp:
         for row in records:
-            image = Image.new("RGB",(900,320),"white")
-            draw = ImageDraw.Draw(image)
-            font = ImageFont.load_default(size=24)
-            draw.multiline_text((24,20),row.render(),fill="black",font=font,spacing=8)
-            path = Path(tmp)/"order.png"
-            image.save(path)
-            result = subprocess.run([exe,str(path),"stdout","-l",conf["language"],"--psm",str(conf["psm"])],
-                                    capture_output=True,text=True,timeout=30,check=True)
-            expected, actual = normalize(row.render()), normalize(result.stdout)
-            ratios.append(difflib.SequenceMatcher(None,expected,actual,autojunk=False).ratio())
-    return {"valid":True,"correct":sum(v==1 for v in ratios),"expected":len(records),
-            "mean_normalized_character_similarity":sum(ratios)/len(ratios)}
+            actual = read_order(row, conf, Path(tmp) / "order.png")
+            ratios.append(similarity(row.render(), actual))
+    return {"valid": True, "correct": sum(v == 1 for v in ratios), "expected": len(records),
+            "mean_normalized_character_similarity": sum(ratios) / len(ratios)}

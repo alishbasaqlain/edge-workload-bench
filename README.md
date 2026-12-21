@@ -1,90 +1,64 @@
 # Edge Workload Bench
 
-**Can affordable developer laptops replace some cloud AI computation without sacrificing correctness?**
+I built this to compare the work I do on a laptop, from parsing orders to writing a batch to SQLite. I wanted to know how often a faster run got the details right.
 
-Edge Workload Bench is a small, privacy-first benchmarking tool for real engineering workloads. It produces transparent, repeatable results instead of a single opaque hardware score.
+## One letter broke the lookup
 
-[Measurement protocol](docs/protocol.md) · [Example run report](examples/sandbox-smoke.html) · [Example raw measurements](examples/sandbox-smoke.json) · [Requirements](docs/requirements.md)
+On the first order, Tesseract read `SIM-000000` as `SIM-O00000`. The total was right. Looking up the order by that reference would still fail.
 
-> **Evidence status:** core and actual Tesseract OCR verified in a development sandbox. No physical Dell or RTX Spark laptop measurements yet. The example is explicitly labelled a sandbox run; an actual local model was not available there.
+I rendered the same 24 fictional orders at three text sizes and ran Tesseract on all 72 images. At **24 px**, average text similarity was **99.80%**, but **5 of 24 references were wrong**.
 
-## What it measures
+| Text size | Mean similarity | Exact transcripts | Exact references | Exact totals |
+| --- | ---: | ---: | ---: | ---: |
+| 16 px | 99.86% | 17/24 | 24/24 | 23/24 |
+| 24 px | 99.80% | 19/24 | 19/24 | 24/24 |
+| 32 px | 99.59% | 15/24 | 15/24 | 24/24 |
 
-| Workload | What runs | Outcome |
-|---|---|---|
-| Document intelligence | Generate and parse fictional orders, local filesystem operations | exact field checks, wall time, records/s |
-| Workflow concurrency | Deterministic task workers, transactional SQLite writes | correctness, throughput, resource sampling |
-| Developer mix | Synthetic Python compilation/execution alongside the workflow | correctness, median wall time, throughput |
-| OCR (opt-in) | Tesseract over generated document images | exact matches, normalized text similarity, images/s |
-| Local AI (opt-in) | Concurrent installed Ollama model requests with structured extraction | accuracy, request throughput, backend decode tokens/s |
-| Energy (optional) | External wall-meter reading annotation | measured session energy in joules; scope recorded |
+I'd choose 16 px for matching these particular references. If I picked the most exact transcripts instead, I'd choose 24 px. Six of the 16 px misses were spacing differences with all five fields intact. The seventh added a comma to a total.
 
-```mermaid
-flowchart LR
-  A[Seeded fictional corpus] --> B[Workload runners]
-  A --> C[Independent answers]
-  B --> D[Timing + resource samples]
-  B --> E[Correctness checks]
-  C --> E
-  D --> F[Versioned JSON]
-  E --> F
-  F --> G[Offline HTML report]
-  F --> H[Like-for-like comparison]
+[Inspect the transcripts](examples/ocr-study.json) · [Scoring code](edgebench/ocr_study.py) · [Recalculate the results in tests](tests/test_ocr_study.py)
+
+### Reproduce the OCR experiment
+
+Install Tesseract with English data and use Python 3.10 or newer. These results came from a Linux sandbox with Python 3.12.16, Tesseract 5.5.0 and Pillow 13.0.0.
+
+```sh
+python -m pip install "Pillow>=10.1"
+python -m edgebench.ocr_study
 ```
 
-## Run it
+The command saves the transcripts to `results/ocr-study.json`. It uses seed 42, Pillow's default font, a white 900 × 320 canvas and Tesseract page segmentation mode 6. The study uses one clean layout with many leading zeroes. Scans, other fonts and different language data could change the outcome.
 
-Requires Python 3.10+. Clone the repo and run from the project directory (no paid service, account, or extra dependency is required for core workloads).
+The scorer ignores case and collapses whitespace. Whole transcripts still distinguish `Quantity:9` from `Quantity: 9`. The field check splits each line at the colon and trims the value. A missing, repeated or incorrect field fails that check. Similarity is the mean of Python's SequenceMatcher ratios across orders.
+
+## Run the laptop benchmark
+
+The core benchmark and tests use only the standard library. They exercise file I/O, concurrent parsing with SQLite writes and a Python compilation workload. Each uses answers calculated from the original order data.
 
 ```sh
 git clone https://github.com/alishbasaqlain/edge-workload-bench.git
 cd edge-workload-bench
-python -m edgebench run --profile smoke --repeats 3 --label "My laptop" --output results/baseline.json
-python -m edgebench report results/baseline.json --output results/baseline.html
+python -m edgebench run --profile smoke --repeats 3 --label "Baseline" --output results/base.json
+python -m edgebench report results/base.json --output results/base.html
 python -m unittest discover -s tests -v
 ```
 
-Open the generated HTML in a browser. Results are local by default and ignored by Git. Only use a non-sensitive device label, not serial numbers or hostnames.
+Open `results/base.html` locally. The three profiles are `smoke` (24 orders), `standard` (250) and `extended` (1,000). Optional workloads use smaller subsets. [Example sandbox run](examples/sandbox-smoke.json)
 
-Profiles: smoke (24 records), standard (250), extended (1,000). Run smoke first; do not benchmark malfunctioning or electrically damaged equipment. No test uses personal documents or client files.
+- Add `--ocr` to time the original 24 px OCR workload.
+- Add `--model YOUR_INSTALLED_TAG` to test a locally installed Ollama model. Use the exact tag from `ollama list` and disable cloud inference on the server. The client only connects to loopback and never downloads a model.
+- Install `psutil` for optional memory and battery readings. Missing readings stay blank.
 
-## Optional actual backends
+### Compare two runs
 
-Install Tesseract with English data separately. Pillow 10.1+ is required for generated OCR images; psutil adds optional system RAM and battery context.
-
-```sh
-python -m pip install "Pillow>=10.1" psutil
-python -m edgebench run --profile smoke --ocr --output results/ocr.json
-```
-
-For genuine model evaluation, separately install Ollama, disable cloud functionality on the server, and manually install a local model. Use the exact installed tag shown by `ollama list`; the harness connects only to loopback, blocks redirects, rejects known cloud/remote model metadata, and never pulls a model. The local runtime must itself be configured to perform inference locally.
+Keep the code revision, Python version, seed, profile, repeat count, power mode and backend settings the same. Save the second run as `results/candidate.json`.
 
 ```sh
-python -m edgebench run --profile smoke --model YOUR_INSTALLED_TAG --output results/model.json
+python -m edgebench compare results/base.json results/candidate.json
 ```
 
-The model is identified by digest, quantization and runtime version. Backend generation timing and extraction accuracy are separate. The synthetic worker benchmark is not a claim about autonomous LLM agents; the local-model workload exercises actual concurrent model workers.
+The ratio is baseline median time divided by candidate median time. Read it alongside the exact checks. A faster run can make more errors. [Measurement protocol and wall meter instructions](docs/protocol.md)
 
-## Compare two devices
+I haven't measured two physical laptops or run an installed language model for the published examples. The OCR results above only compare text sizes.
 
-Repeat the same profile, seed, repeat count, Python version, power mode and backend versions/model digest on each device. Report labels can be different.
-
-```sh
-python -m edgebench compare results/baseline.json results/candidate.json --output results/comparison.json
-```
-
-Comparison refuses mismatched core settings and excludes failed, skipped or backend-incompatible rows. A speedup above 1 means lower median wall time, not a better result at any accuracy or an overall laptop ranking.
-
-For genuine wall energy, attach an independently measured external meter reading from just before and after the **entire benchmark session**. Use cumulative Wh values from the meter, not rated charger wattage or estimated battery drain.
-
-```sh
-python -m edgebench record-meter results/baseline.json --initial-wh 10 --final-wh 10.5 --instrument "Example meter model" --output results/baseline-meter.json
-```
-
-The numbers above are illustrative syntax only. Energy is unknown without measurement. The entire session includes startup and background loads; laptop energy is distinct from package energy. Power mode and sensor readings need comparable conditions.
-
-## Engineering notes
-
-Python standard library core; optional psutil, Pillow, Tesseract and Ollama. Synthetic inputs are seeded; corpus hash and runtime settings are recorded. Measurements are repeated, timing and correctness retained separately, reports are escaped and never upload data. Tests cover independent expected values, invalid records, skipped/unavailable backends, model counters, incompatible comparisons, and report safety.
-
-See [verification status](PROJECT_STATE.md). Licensed under MIT.
+[Cross-platform checks](https://github.com/alishbasaqlain/edge-workload-bench/actions/workflows/verify.yml) · [MIT license](LICENSE)
