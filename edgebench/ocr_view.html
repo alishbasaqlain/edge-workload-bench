@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Reading an order · Edge Workload Bench</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172840;--muted:#4e6277;--line:#d5dfe6;--blue:#164aaf;--paper:#f5f7fa}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:990px;padding:0 30px 36px;margin:auto}
+header,.tools,footer,.summary,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:20px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+header strong{letter-spacing:-.03em;font-size:17px}
+header strong:before{content:"";display:inline-block;width:13px;height:13px;border:3px solid var(--blue);vertical-align:-3px;margin-right:10px;box-shadow:inset 0 0 0 3px var(--paper);background:var(--blue)}
+a{color:var(--blue);text-underline-offset:3px}
+h1{font:normal clamp(36px,5vw,57px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:28px 0 12px}
+p{margin:0;color:var(--muted)}.intro{max-width:680px}
+.tools{margin:24px 0 14px;flex-wrap:wrap}
+.buttons{gap:6px}
+button,select{cursor:pointer;padding:10px 14px;font:600 14px system-ui;color:var(--ink);background:white;border:1px solid #bccbd9;border-radius:6px}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+button:hover,select:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a75100;outline-offset:3px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--line);background:var(--line);border-radius:9px;overflow:hidden}
+.summary div{padding:16px 20px;background:white;font-size:14px;color:var(--muted)}
+.summary strong{display:block;font-size:28px;line-height:1.35;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+h2{margin:0;font-size:21px;letter-spacing:-.03em}
+#next{color:var(--blue)}button[disabled]{opacity:.5;cursor:default}
+.sheet{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+pre{margin:0;font:15px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.panes{display:grid;grid-template-columns:1fr 1fr}
+.pane{padding:16px 20px;min-width:0}
+.pane+.pane{border-left:1px solid var(--line)}
+h3{font-size:13px;color:var(--muted);margin:0 0 10px}
+mark{color:#8a3500;background:#ffe2bd;border-radius:3px}
+#result{padding:12px 20px;color:#27456a;background:#e8effa;font-size:14px}
+#result.issue{background:#fff1dc;color:#893b00}
+details{margin:18px 0 0;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+details p{margin-top:10px;max-width:750px}
+footer{color:var(--muted);border-top:1px solid var(--line);margin-top:24px;flex-wrap:wrap}
+@media(max-width:650px){main{padding:0 16px 24px}.summary{grid-template-columns:1fr 1fr}.summary div,.pane{padding:12px}.summary strong{font-size:24px}.panes{display:block}.pane+.pane{border:0;border-top:1px solid var(--line)}pre{font-size:14px}.tools{gap:8px}.tools h2{width:100%}button,select{padding:10px}header strong{font-size:15px}}
+</style>
+</head>
+<body><main>
+<header><strong>Edge Workload Bench</strong><a href="https://github.com/alishbasaqlain/edge-workload-bench">View source</a></header>
+<h1>Did it read the right order?</h1>
+<p class="intro">Tesseract read the same 24 fictional orders at three text sizes. Compare the original with the transcript, then change the size to see which mistakes persist.</p>
+<noscript>Enable JavaScript to inspect the transcripts.</noscript>
+<div class="tools"><strong>Text size</strong><div class="buttons" id="sizes" role="group" aria-label="Text size"></div></div>
+<div class="summary" id="metrics" aria-live="polite"></div>
+<div class="tools"><h2>Inspect an order</h2>
+<div class="buttons"><select id="orders" aria-label="Order number"></select><button id="next">Next mismatch →</button></div></div>
+<section class="sheet" aria-label="Transcript comparison">
+<p id="result" aria-live="polite"></p>
+<div class="panes">
+<div class="pane"><h3>Original order</h3><pre id="source"></pre></div>
+<div class="pane"><h3 id="received">OCR transcript</h3><pre id="actual"></pre></div>
+</div></section>
+<details><summary>How are these scored?</summary>
+<p>Similarity averages Python SequenceMatcher scores across 24 orders. Exact transcripts ignore case and collapse whitespace. A space that disappears after a colon can still change the transcript score.</p>
+<p>Field checks split each line at the colon and trim its value. A repeated label, a missing value or a different character counts as a miss. Highlights show changed lines. This experiment uses a single layout with many leading zeroes.</p>
+</details>
+<footer>Alishba Saqlain · Edge Workload Bench<a href="https://github.com/alishbasaqlain/edge-workload-bench/blob/main/edgebench/ocr_study.py">Experiment code</a></footer>
+</main>
+<script type="application/json" id="study"><!-- STUDY --></script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const {source, groups} = JSON.parse(get("study").textContent);
+const orders = get("orders");
+let current = groups[1];
+const lines = s => s.trim().split(/\r?\n/).filter(line => line.trim());
+const clean = s => s.trim().toLowerCase().replace(/\s+/g, " ");
+function showLines(id, text, other) {
+  const pane = get(id);
+  pane.replaceChildren();
+  for (const line of lines(text)) {
+    const matches = other.some(candidate => clean(candidate) === clean(line));
+    const part = document.createElement(matches ? "span" : "mark");
+    part.textContent = line;
+    pane.append(part, "\n");
+  }
+}
+function selectOrder() {
+  const i = orders.selectedIndex;
+  const row = current.rows[i], expected = source[i];
+  get("received").textContent = "Tesseract transcript · " + current.size + " px";
+  showLines("source", expected, lines(row.text));
+  showLines("actual", row.text, lines(expected));
+  const result = get("result");
+  result.classList.toggle("issue", !row.exact);
+  const missed = row.missed_fields;
+  const verdict = row.exact ? "Exact transcript" : missed.length ?
+    "Check " + missed.join(", ") : "Transcript differs, all five fields match";
+  result.textContent = row.ref + " · " + verdict + " · " + (row.similarity * 100).toFixed(2) + "% similarity";
+}
+function selectSize(group) {
+  current = group;
+  [...get("sizes").children].forEach((b,i) => b.setAttribute("aria-pressed", groups[i] === group));
+  const m = group.summary;
+  get("metrics").replaceChildren();
+  for (const [title,value] of [["Mean similarity",(m.mean_similarity * 100).toFixed(2) + "%"],
+      ["Exact transcripts",m.exact_orders+"/24"],["Exact references",m.exact_references+"/24"],
+      ["Exact totals",m.exact_totals+"/24"]]) {
+    const cell = document.createElement("div"), strong = document.createElement("strong");
+    strong.textContent = value;
+    cell.append(title, strong);
+    get("metrics").append(cell);
+  }
+  get("next").disabled = m.exact_orders === m.orders;
+  selectOrder();
+}
+for (const row of current.rows) orders.add(new Option(row.ref, row.ref));
+orders.onchange = selectOrder;
+get("next").onclick = () => {
+  for (let step=1; step<=current.rows.length; step++) {
+    const i = (orders.selectedIndex + step) % current.rows.length;
+    if (!current.rows[i].exact) {
+      orders.selectedIndex = i;
+      selectOrder();
+      break;
+    }
+  }
+};
+for (const group of groups) {
+  const button = document.createElement("button");
+  button.textContent = group.size + " px";
+  button.onclick = () => selectSize(group);
+  get("sizes").append(button);
+}
+selectSize(current);
+</script>
+</body></html>

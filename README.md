@@ -25,9 +25,10 @@ Install Tesseract with English data and use Python 3.10 or newer. These results 
 ```sh
 python -m pip install "Pillow>=10.1"
 python -m edgebench.ocr_study
+python -m edgebench.ocr_view results/ocr-study.json
 ```
 
-The command saves the transcripts to `results/ocr-study.json`. It uses seed 42, Pillow's default font, a white 900 × 320 canvas and Tesseract page segmentation mode 6. The study uses one clean layout with many leading zeroes. Scans, other fonts and different language data could change the outcome.
+Open `results/ocr-view.html` to compare each transcript with its source. The report works offline. The study uses seed 42, Pillow's default font, a white 900 × 320 canvas and Tesseract page segmentation mode 6. The study uses one clean layout with many leading zeroes. Scans, other fonts and different language data could change the outcome.
 
 The scorer ignores case and collapses whitespace. Whole transcripts still distinguish `Quantity:9` from `Quantity: 9`. The field check splits each line at the colon and trims the value. A missing, repeated or incorrect field fails that check. Similarity is the mean of Python's SequenceMatcher ratios across orders.
 
